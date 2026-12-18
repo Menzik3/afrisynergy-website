@@ -20,24 +20,6 @@ function closeMobile() {
   mobileMenu.classList.remove('open');
 }
 
-/* ─── HERO FLOATING PARTICLES ─── */
-const particlesContainer = document.getElementById('particles');
-
-for (let i = 0; i < 25; i++) {
-  const p = document.createElement('div');
-  p.className = 'particle';
-  const size = Math.random() * 3 + 1;
-  p.style.cssText = `
-    width: ${size}px;
-    height: ${size}px;
-    left: ${Math.random() * 100}%;
-    animation-duration: ${Math.random() * 12 + 8}s;
-    animation-delay: ${Math.random() * 10}s;
-    opacity: 0;
-  `;
-  particlesContainer.appendChild(p);
-}
-
 /* ─── SCROLL REVEAL ANIMATION ─── */
 const reveals = document.querySelectorAll('.reveal');
 
@@ -69,24 +51,41 @@ industryItems.forEach(item => {
   });
 });
 
-/* ─── CONTACT FORM SUBMIT ─── */
-document.getElementById('contactForm').addEventListener('submit', (e) => {
-  e.preventDefault();
+// CONTACT FORM — opens the visitor's email application
+const contactForm = document.getElementById("contactForm");
 
-  const btn      = e.target.querySelector('.btn-submit');
-  const original = btn.textContent;
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  btn.textContent      = '✓ Message Sent!';
-  btn.style.background = '#00c853';
-  btn.style.boxShadow  = '0 0 30px rgba(0, 200, 83, 0.4)';
+    const formData = new FormData(contactForm);
 
-  setTimeout(() => {
-    btn.textContent      = original;
-    btn.style.background = '';
-    btn.style.boxShadow  = '';
-    e.target.reset();
-  }, 3000);
-});
+    const firstName = formData.get("firstName");
+    const lastName = formData.get("lastName");
+    const email = formData.get("email");
+    const phone = formData.get("phone") || "Not provided";
+    const organisation = formData.get("organisation") || "Not provided";
+    const service = formData.get("service") || "Not specified";
+    const message = formData.get("message");
+
+    const subject = encodeURIComponent(
+      `Website Enquiry - ${firstName} ${lastName}`
+    );
+
+    const body = encodeURIComponent(
+      `New enquiry from the Afrisynergy Technology website\n\n` +
+      `Name: ${firstName} ${lastName}\n` +
+      `Email: ${email}\n` +
+      `Phone: ${phone}\n` +
+      `Organisation: ${organisation}\n` +
+      `Service of Interest: ${service}\n\n` +
+      `Message:\n${message}`
+    );
+
+    window.location.href =
+      `mailto:afrisynergy1@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
 
 /* ─── ANIMATED STAT COUNTERS ─── */
 function animateCounter(el, target, suffix = '') {
