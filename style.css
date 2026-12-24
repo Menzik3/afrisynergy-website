@@ -180,4 +180,24 @@ footer{background:var(--bg-dark);padding:56px 60px 28px;color:#CBD6DF}
   .services-grid,.about-pillars,.why-grid{grid-template-columns:1fr} .why-large-card{grid-column:span 1}
   .form-row{grid-template-columns:1fr} .form-full{grid-column:span 1} .footer-grid{grid-template-columns:1fr}
   .hero-stats{flex-direction:column;gap:18px} .fv-quote{font-size:1.08rem}
+
+    /* FIX: CONTACT DETAILS ON MOBILE */
+  .contact-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .contact-item{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .contact-item > div:last-child{
+    min-width:0;
+    flex:1;
+  }
+
+  .contact-item-value{
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
 }
